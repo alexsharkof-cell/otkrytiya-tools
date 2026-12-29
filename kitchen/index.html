@@ -1,60 +1,237 @@
 <!doctype html>
-<html lang="ru"><head>
+<html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
-<title>Две недели на кухне · Открытия</title>
-<style>
-*{box-sizing:border-box}body{margin:0 auto;width:min(1140px,94%);font:16px/1.5 "Segoe UI",sans-serif;background:#f7f6ec;color:#153a38}
-header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header{margin:18px 0}header strong{font:700 26px Georgia,serif}header strong:before{content:"✦";border-radius:100%;padding:4px 8px;background:#153a38;color:#def28f;margin-right:10px}
-button,input{color:inherit;background:white;font:inherit;border:1px solid #becfc8;border-radius:8px;padding:8px 14px}button{cursor:pointer;font-size:15px;font-weight:600}
-button:hover{background:#edf5dd}button:focus-visible,input:focus-visible{outline:3px solid #c6752f}
-#save{background:#116152;color:white}#reset{color:#973b29}
-h1,h2{font:400 clamp(31px,4.4vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:0 0 14px}h2{font-size:27px}
-p{margin:0 0 12px}.lead{background:#123a38;color:white;padding:clamp(20px,3vw,34px);border-radius:20px;display:grid;grid-template-columns:1.55fr 1fr;gap:28px;align-items:center}
-.lead p{color:#def0e6;margin:0;max-width:62ch}.lead small{display:block;color:#dbed8e;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px}
-#score{font:400 clamp(27px,3vw,36px)/1.16 Georgia,serif;color:#ddf495}
-#detail{font-size:15px;margin-top:12px;color:#f6faf1}
-#status{border-left:1px solid #66908b;padding-left:28px}
-#weeks{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px 0}
-article{min-width:0;background:white;border-radius:16px;padding:clamp(10px,2vw,24px);border:1px solid #d5dcd5}
-.tips{margin:18px 4px 10px}.tips strong{font-weight:600}
-table{width:100%;table-layout:fixed;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:center;padding:4px;font-size:14px;overflow-wrap:anywhere}
-th:first-child{width:12%}th:last-child{width:17%}
-thead th{font-weight:600;color:#526960}tbody th{font-weight:400}
-input{width:100%;text-align:right;padding:6px 8px;min-width:0;font-size:16px;background:#fafbf7}
-input[aria-invalid=true]{background:#ffe5d9;border-color:#a34325}
-tbody tr:focus-within{background:#eef6cd}
-tfoot th,tfoot td{padding:10px 1px;background:#e6f0e2;font-weight:600}tfoot th{border-radius:9px 0 0 9px}tfoot td:last-child{border-radius:0 9px 9px 0}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0}
-.summary div{padding:10px 16px;border:1px solid #d5dcd5;border-radius:10px}
-.summary b{display:block;font:normal 24px Georgia,serif;margin-top:4px}
-small,.hint,footer{font-size:14px;color:#4f655f}.hint{margin:8px 0 20px}
-footer{padding:16px 0 30px;border-top:1px solid #ced8cf}a{color:inherit}
-#demo[aria-pressed=true]{background:#ffdfaf;border-color:#cc9959}
-@media(max-width:800px){.lead,#weeks{grid-template-columns:1fr}.lead{gap:16px}#status{border:0;border-top:1px solid #66908b;padding:12px 0 0}.summary{gap:6px}.summary div{padding:9px 6px;font-size:13px}.summary b{font-size:19px}th,td{font-size:12px;padding:3px 1px}input{padding:7px 3px}header strong{font-size:22px}}
-@media print{body{width:100%;background:white;font-size:11pt}button,.hint{display:none}.lead,.lead p,#score,#detail,.lead small{background:white;color:black}.lead{padding:0}#weeks{grid-template-columns:1fr 1fr}td,th,input{font-size:11px;padding:3px 1px}article{padding:8px}}
+<title>Two weeks in the kitchen · Otkrytiya</title>
+<style>/* Открытия · public tools, embedded into each standalone HTML page */
+:root{color-scheme:light;--text:#121a36;--ink:#121a36;--muted:#425171;--accent:#1754d9;--line:#35457320;--tint:#fff9;--azure:#2878f6;--purple:#8f49e9;font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Arial,sans-serif;color:var(--text);background:#edf3ff;font-synthesis:none}
+*{box-sizing:border-box}
+[hidden],html[lang=en] .ru,html[lang=ru] .en{display:none!important}
+body{margin:0;min-height:100vh;isolation:isolate;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
+body:before{content:"";position:fixed;z-index:-2;inset:0;background:
+ radial-gradient(ellipse 52% 62% at 2% 5%,#a2deff 0%,transparent 80%),
+ radial-gradient(ellipse 41% 55% at 100% 1%,#ffbfa9 0%,transparent 79%),
+ radial-gradient(ellipse 44% 64% at 84% 38%,#e0abff 0%,transparent 80%),
+ radial-gradient(ellipse 38% 52% at 4% 91%,#98e2ff 0%,transparent 84%),
+ linear-gradient(128deg,#ebf7ff 15%,#dce4ff 48%,#c2bbff 76%,#ffe4f9)}
+.aura{pointer-events:none;position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aura:before,.aura:after{content:"";position:absolute;border-radius:49%;border:1px solid #ffffffad}
+.aura:before{width:128vw;height:83vw;top:24vh;left:-42vw;transform:rotate(-30deg);background:linear-gradient(179deg,#ffffff85,transparent 33%);box-shadow:inset 0 3px 20px #ffffff90,0 -30px 95px #87a7fe44}
+.aura:after{width:114vw;height:72vw;top:48vh;left:8vw;transform:rotate(-26deg);background:linear-gradient(175deg,#ffffff70,transparent 45%);box-shadow:inset 0 4px 27px #ffffffa1,0 -25px 100px #9d7bfc38}
+main,body>header,body>footer{width:min(1120px,91vw);margin-inline:auto}
+.row,.spread,body>header,body>footer,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.spread,body>header,body>footer{justify-content:space-between}
+body>header{padding:25px 0 15px}
+.brand{font-size:23px;line-height:1;font-weight:700;letter-spacing:-.05em;gap:9px}
+.brand svg{height:39px;width:39px;filter:drop-shadow(0 3px 6px #224cc426)}
+body>footer{border-top:1px solid #fff9;margin-top:26px;padding:20px 0 38px;gap:8px;font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{line-height:1.07;letter-spacing:-.044em;text-wrap:balance;font-weight:680}
+h1{font-size:clamp(38px,5.25vw,70px);letter-spacing:-.057em}
+h2{font-size:clamp(22px,2.4vw,30px)}
+h3{font-size:20px;line-height:1.25}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+button,input,textarea,select{font:inherit;color:inherit}
+button,.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;min-height:44px;background:linear-gradient(156deg,#ffffffed,#ffffff88);box-shadow:0 4px 14px #39549c10,inset 0 1px 3px #fff9;border:1px solid #fffc;border-radius:99px;color:var(--ink);font-weight:600;letter-spacing:-.015em;font-size:15px;line-height:1.2;padding:11px 19px;text-decoration:none;transition:box-shadow .16s,transform .16s}
+button svg,.button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button.primary,.button.primary{color:white;background:linear-gradient(162deg,#3082ff,#1959e5 70%,#2d4fe9);border-color:#1963eb;box-shadow:inset 0 1px 1.5px #fff7,0 6px 16px #2c60d939}
+@media(hover:hover){button:hover,.button:hover{transform:translateY(-1px);box-shadow:0 6px 24px #264ca333,inset 0 1px 2px #fff7}}
+button:active{transform:scale(.975)}
+button:disabled{opacity:.54;cursor:not-allowed}
+button.danger{color:#a62339}
+:focus-visible{outline:3px solid #175ded;outline-offset:3px}
+.glass{border-radius:29px;border:1px solid #fffd;background:linear-gradient(130deg,#ffffffde,#ffffff8c);box-shadow:inset 0 1px 2px #fff9,0 14px 40px #2c378115,0 2px 6px #393d7708;-webkit-backdrop-filter:blur(26px) saturate(145%);backdrop-filter:blur(26px) saturate(145%);min-width:0}
+.intro{font-size:clamp(16px,1.58vw,19px);color:var(--muted);max-width:57ch;margin-top:14px;letter-spacing:-.012em;line-height:1.46}
+.eyebrow{display:flex;align-items:center;gap:8px;color:#294a98;text-transform:uppercase;font-size:12px;letter-spacing:.105em;font-weight:700;margin-bottom:12px}
+small,.hint{color:var(--muted);font-size:14px}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pad{padding:clamp(19px,2.5vw,32px)}
+details>summary{cursor:pointer;font-weight:620}
+summary+p,details p+p{margin-top:12px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.glass{border-radius:24px}.brand{font-size:21px}.brand svg{width:34px;height:34px}body>header{padding:18px 0 10px}.aura:before{left:-55vw;width:190vw;height:170vw}.aura:after{width:200vw;height:140vw;left:-20vw}}
+@media(max-width:500px){.row{gap:8px}.brand{font-size:19px;gap:6px}button,.button{font-size:14px;padding:11px 15px}body>footer{font-size:12px}.eyebrow{font-size:11px}h1{font-size:clamp(34px,10.2vw,45px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.glass,button:not(.primary){background:white;backdrop-filter:none}.aura{display:none}}
+@media print{body:before,.aura,button,.button,.noprint{display:none!important}body,html{background:white!important;color:black;min-height:auto}body>header,main,body>footer{width:100%}.glass{background:white;box-shadow:none;border:1px solid #ccc;backdrop-filter:none;break-inside:avoid}h1{font-size:28pt}.split{gap:10px}body>footer{padding-bottom:0}}
+
+.picker{position:relative;min-width:106px;gap:9px;padding-inline:16px}
+.picker:focus-within{outline:3px solid #175ded;outline-offset:3px}
+#language{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%;font-size:16px}
+.picker svg:last-of-type{width:14px}
 </style></head>
 <body>
-<header><strong>Открытия</strong><div class="row"><button id="demo" aria-pressed="false"></button><button id="language">English</button></div></header>
-<main>
-<div class="lead">
-<div><small id="tag"></small><h1 id="title"></h1><p id="intro"></p></div>
-<div id="status" role="status"><div id="score"></div><p id="detail"></p></div>
-</div>
-<p class="tips" id="tips"></p>
-<div id="weeks"></div>
-<div class="summary" id="changes"></div>
-<p id="note"></p>
-<div class="row"><div class="row"><button id="save"></button><button id="print"></button></div><button id="reset"></button></div>
-<p class="hint" id="storage"></p>
-</main>
-<footer><span id="credit"></span><a href="https://gist.github.com/alexsharkof-cell/09ed27bfc4082782a7bb1dca92c3b9b1" id="evidence"></a></footer>
+<div class="aura" aria-hidden="true"></div>
+<header>
+<div class="brand">
+<svg viewBox="0 0 42 42" aria-hidden="true">
+<defs><linearGradient id="logoPetal" x2=".95" y2=".9"><stop stop-color="#57d4fe"/><stop offset=".5" stop-color="#1274ff"/><stop offset="1" stop-color="#673bf1"/></linearGradient></defs>
+<g fill="url(#logoPetal)" opacity=".91"><ellipse cx="21" cy="21" rx="8.3" ry="20.7"/><ellipse cx="21" cy="21" rx="8.3" ry="20.7" transform="rotate(45 21 21)"/><ellipse cx="21" cy="21" rx="8.3" ry="20.7" transform="rotate(90 21 21)"/><ellipse cx="21" cy="21" rx="8.3" ry="20.7" transform="rotate(135 21 21)"/></g>
+<path d="M21 7Q22 20 35 21Q22 22 21 35Q20 22 7 21Q20 20 21 7Z" fill="#fff"/></svg>
+<span id="brand">Otkrytiya</span></div>
+<label class="button picker">
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20"/></svg>
+<span id="languageName"></span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5"/></svg>
+<select id="language"><option value="en">English</option><option value="ru">Русский</option></select>
+</label>
+</header>
 <script>
 const $=id=>document.getElementById(id);
+const labels={"en":{"language":"English","checklist":"Interactive checklist","next":"Next steps","done":"All checks complete","reset":"Reset","save":"Download list","print":"Print","evidence":"Evidence and limits","open":"Open the interactive checklist","calculator":"Open the calculator","draft":"For expert review only","warning":"For information only. Discuss any health decisions with a qualified professional.","credit":"Otkrytiya. OpenAI Codex assisted with research, drafting and tool testing. A person approves publication.","donate":"Optional support","transfer":"Only native USDC on Base Mainnet (8453). Verify the network and recipient in your wallet. Transfers are irreversible.","recipient":"Recipient"},"ru":{"language":"\u0420\u0443\u0441\u0441\u043a\u0438\u0439","checklist":"\u0418\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0430\u044f \u043f\u0430\u043c\u044f\u0442\u043a\u0430","next":"\u041e\u0441\u0442\u0430\u043b\u043e\u0441\u044c \u0443\u0442\u043e\u0447\u043d\u0438\u0442\u044c","done":"\u0412\u0441\u0435 \u043f\u0443\u043d\u043a\u0442\u044b \u043e\u0442\u043c\u0435\u0447\u0435\u043d\u044b","reset":"\u0421\u0431\u0440\u043e\u0441\u0438\u0442\u044c","save":"\u0421\u043a\u0430\u0447\u0430\u0442\u044c \u0441\u043f\u0438\u0441\u043e\u043a","print":"\u041f\u0435\u0447\u0430\u0442\u044c","evidence":"\u041e\u0441\u043d\u043e\u0432\u0430\u043d\u0438\u044f \u0438 \u043e\u0433\u0440\u0430\u043d\u0438\u0447\u0435\u043d\u0438\u044f","open":"\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u0438\u043d\u0442\u0435\u0440\u0430\u043a\u0442\u0438\u0432\u043d\u0443\u044e \u043f\u0430\u043c\u044f\u0442\u043a\u0443","calculator":"\u041e\u0442\u043a\u0440\u044b\u0442\u044c \u043a\u0430\u043b\u044c\u043a\u0443\u043b\u044f\u0442\u043e\u0440","draft":"\u0427\u0435\u0440\u043d\u043e\u0432\u0438\u043a \u0434\u043b\u044f \u0441\u043f\u0435\u0446\u0438\u0430\u043b\u0438\u0441\u0442\u0430","warning":"\u0422\u043e\u043b\u044c\u043a\u043e \u0434\u043b\u044f \u043e\u0437\u043d\u0430\u043a\u043e\u043c\u043b\u0435\u043d\u0438\u044f. \u041d\u0435 \u0438\u0441\u043f\u043e\u043b\u044c\u0437\u0443\u0439\u0442\u0435 \u0434\u043b\u044f \u043a\u043b\u0438\u043d\u0438\u0447\u0435\u0441\u043a\u0438\u0445 \u0440\u0435\u0448\u0435\u043d\u0438\u0439.","credit":"\u041f\u0440\u043e\u0435\u043a\u0442 \u00ab\u041e\u0442\u043a\u0440\u044b\u0442\u0438\u044f\u00bb. \u0418\u0418 OpenAI Codex \u043f\u043e\u043c\u043e\u0433 \u0438\u0441\u043a\u0430\u0442\u044c \u0438 \u0441\u043e\u043f\u043e\u0441\u0442\u0430\u0432\u043b\u044f\u0442\u044c \u0438\u0441\u0442\u043e\u0447\u043d\u0438\u043a\u0438, \u043f\u043e\u0434\u0433\u043e\u0442\u043e\u0432\u0438\u0442\u044c \u0442\u0435\u043a\u0441\u0442 \u0438 \u043f\u0440\u043e\u0432\u0435\u0440\u0438\u0442\u044c \u0440\u0430\u0431\u043e\u0442\u0443 \u0438\u043d\u0441\u0442\u0440\u0443\u043c\u0435\u043d\u0442\u0430. \u0417\u0430 \u0440\u0435\u0448\u0435\u043d\u0438\u0435 \u043e \u0432\u044b\u043f\u0443\u0441\u043a\u0435 \u043e\u0442\u0432\u0435\u0447\u0430\u0435\u0442 \u0447\u0435\u043b\u043e\u0432\u0435\u043a.","donate":"\u0414\u043e\u0431\u0440\u043e\u0432\u043e\u043b\u044c\u043d\u0430\u044f \u043f\u043e\u0434\u0434\u0435\u0440\u0436\u043a\u0430","transfer":"\u0422\u043e\u043b\u044c\u043a\u043e \u043d\u0430\u0442\u0438\u0432\u043d\u044b\u0439 USDC \u0432 \u0441\u0435\u0442\u0438 Base (8453). \u041f\u0440\u043e\u0432\u0435\u0440\u044c\u0442\u0435 \u0441\u0435\u0442\u044c \u0438 \u043f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044f. \u041f\u0435\u0440\u0435\u0432\u043e\u0434 \u043d\u0435\u043e\u0431\u0440\u0430\u0442\u0438\u043c.","recipient":"\u041f\u043e\u043b\u0443\u0447\u0430\u0442\u0435\u043b\u044c"}}, initial=document.documentElement.lang;
+let lang=initial,en=lang==='en',ui=labels[initial];
+const tx=(ru,english)=>lang==='ru'?ru:english;
+function choose(code){
+  lang=Object.hasOwn(labels,code)?code:initial;
+  ui=labels[lang]; en=lang==='en';
+  document.documentElement.lang=lang;
+  document.documentElement.dir=["ar","dv","fa","he","ku","ps","ur","yi"].includes(lang.split('-')[0])?'rtl':'ltr';
+  $('language').value=lang;
+  $('language').setAttribute('aria-label',ui.language);
+  $('languageName').textContent=ui.language;
+  $('brand').textContent=lang==='ru'?'Открытия':'Otkrytiya';
+  $('credit').textContent=ui.credit;
+  render();
+}
+function route(){
+  const hash=location.hash;
+  choose(hash==='#english'?'en':hash==='#russian'?'ru':hash.slice(1)||initial);
+}
+</script>
+<main><style>
+.lead{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;margin:10px 0 24px}
+.fruit{width:100%;max-height:284px;filter:drop-shadow(0 12px 16px #5250b824);overflow:visible}
+.lead .row{margin-top:23px}
+.lead .intro{max-width:49ch}
+.lead h1{font-size:clamp(39px,5vw,68px)}
+html[lang=ru] .lead h1{font-size:clamp(36px,4.4vw,60px)}
+#demo[aria-pressed=true]{background:linear-gradient(130deg,#7654e3,#4e2eb7);border-color:#6436dc}
+#tips{margin-bottom:20px;line-height:1.65}
+#status{display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr;padding:24px 12px;margin-bottom:22px;gap:0;align-items:center}
+.metric{padding:0 12%;display:flex;align-items:center;gap:15px;min-width:0;font-variant-numeric:tabular-nums}
+.metric+.metric{border-inline-start:1px solid #7379b539}
+.metric small{display:flex;align-items:center;gap:7px;line-height:1.3;font-weight:550;letter-spacing:-.01em}
+.metric b{display:block;font-size:clamp(21px,2.1vw,30px);line-height:1.2;font-weight:660;letter-spacing:-.04em;margin-top:4px}
+.metric b.long{font-size:17px}
+.ring{display:grid;place-items:center;position:relative;flex:none;width:52px;aspect-ratio:1;border-radius:50%;background:conic-gradient(#2764ef var(--done,0%),#3e5fbd21 0)}
+.ring:before{content:"";position:absolute;inset:5px;border-radius:50%;background:#eef6ff}
+.ring svg{z-index:1;width:23px;height:23px;stroke:#1757d8;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none;background:var(--tone)}
+#detail{grid-column:1/-1;margin:18px 22px 0;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+#detail:empty{display:none}
+#weeks article{padding:24px;--tone:#174fc4;--wash:#2a79ff15}
+#weeks article+article{--tone:#6923b0;--wash:#9a53fa19}
+#weeks .spread{margin-bottom:17px;gap:6px}
+#weeks .spread small{font-size:13px;font-weight:600;letter-spacing:-.01em;border-radius:20px;padding:5px 12px;color:var(--tone);background:var(--wash)}
+#weeks h2{display:flex;align-items:center;gap:10px;font-size:26px}
+#weeks h2 .dot{width:12px;height:12px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+th,td{text-align:center;padding:5px 4px;font-size:15px;line-height:1.3}
+thead th{font-weight:550;font-size:14px;color:var(--muted);padding-bottom:10px}
+th:first-child{width:10%}th:last-child{width:18%}
+tbody th{font-weight:500;color:var(--muted)}
+tbody td:last-child{font-weight:600}
+input{width:100%;min-width:0;text-align:center;border-radius:12px;border:1px solid #6c78a328;padding:8px 3px;line-height:1.3;background:#ffffffa8;font-size:16px;box-shadow:inset 0 1px 3px #34417608}
+input::placeholder{color:#8794b1;font-weight:400}
+input:focus{outline:2px solid var(--tone);background:white;outline-offset:0}
+input[aria-invalid=true]{background:#ffe5df;border-color:#ac182d}
+input:read-only{background:var(--wash);border-color:transparent}
+tfoot td,tfoot th{background:var(--wash);padding:12px 2px;font-weight:650;color:#1a3055}
+tfoot th{border-radius:14px 0 0 14px}tfoot td:last-child{border-radius:0 14px 14px 0}
+#report{margin:20px 0}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.summary div{font-size:15px;color:var(--muted)}.summary b{display:block;font-size:23px;letter-spacing:-.04em;color:var(--ink);font-weight:620}
+#note{margin-top:12px;font-size:15px;color:var(--muted)}
+#storage{margin-top:13px}
+#evidence{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-weight:550}
+@media(min-width:851px) and (max-width:1050px){#weeks article{padding:19px 13px}.metric{padding:0 9%;gap:8px}.ring{width:40px}}
+@media(max-width:850px){
+.lead{grid-template-columns:1.5fr 1fr;margin:24px 0}.lead h1{font-size:clamp(36px,5.6vw,48px)}
+#status{grid-template-columns:1fr 1fr;padding:19px 5px;row-gap:19px}
+.metric{padding:0 12%;gap:10px}.metric:nth-child(odd){border:none}.ring{width:39px}.ring svg{width:20px}
+.metric:first-child{grid-row:1;grid-column:1}.metric:nth-child(2){grid-row:2;grid-column:1;border:none}.metric:nth-child(3){grid-row:2;grid-column:2;border-inline-start:1px solid var(--line)}
+.metric small{font-size:13px}.metric b{font-size:22px}
+}
+@media(max-width:620px){
+.lead{display:block;position:relative;margin:20px 0 22px}.fruit{position:absolute;right:-3%;width:39%;max-height:102px;top:-8px}
+.lead h1,html[lang=ru] .lead h1{max-width:62%;font-size:clamp(32px,8.6vw,42px)}
+.lead .intro{max-width:100%;margin-top:15px;font-size:16px}.lead .row{margin-top:17px}
+#weeks article{padding:18px 10px}#weeks h2{font-size:22px}#weeks .spread{padding:0 5px;gap:4px}
+#weeks .spread small{font-size:12px;padding:5px 9px}
+th,td,thead th{font-size:12px;padding:5px 2px}input{padding:9px 0}
+.summary b{font-size:18px}.summary div{font-size:13px}
+#status{margin-bottom:16px}.metric{padding:0 8%}.metric:first-child{gap:7px}
+}
+@media(max-width:410px){.ring{display:none}.lead .row button{padding-inline:12px}.summary{gap:5px}}
+@media print{.fruit,#demo,#help,.actions,#storage,.lead .intro{display:none}.lead{display:block;margin:10px 0}.lead h1{font-size:25px}#status{grid-template-columns:repeat(4,1fr);padding:12px 2px}.metric{grid-area:auto!important;padding:0 8px}#weeks{grid-template-columns:1fr 1fr;gap:6px}#weeks article{padding:8px}th,td,input,thead th{font-size:10px;padding:5px 1px}#report{padding:10px}.ring{display:none}}
+</style>
+<section class="lead">
+<div><h1 id="title"></h1><p class="intro" id="intro"></p>
+<div class="row"><button id="demo" class="primary" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3Q10 12 2 13Q10 14 10 22Q11 14 18 13Q11 12 10 3ZM19 2v6m-3-3h6"/></svg><span id="demoText"></span></button>
+<button id="help" aria-expanded="false" aria-controls="tips"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M12 16v-5m0-4v.5"/></svg><span id="helpText"></span></button></div></div>
+<svg class="fruit" viewBox="0 0 480 306" aria-hidden="true">
+<defs>
+<radialGradient id="green" cx="30%" cy="19%" r="86%"><stop stop-color="#fcffa8"/><stop offset=".36" stop-color="#c5ef3d"/><stop offset=".72" stop-color="#6ec81c"/><stop offset=".89" stop-color="#39a531"/><stop offset="1" stop-color="#86dd42"/></radialGradient>
+<linearGradient id="leaf" x2=".8" y2="1"><stop stop-color="#d7ff70"/><stop offset=".42" stop-color="#51da5f"/><stop offset=".78" stop-color="#08a05e"/><stop offset="1" stop-color="#00765d"/></linearGradient>
+<radialGradient id="orange" cx="25%" cy="15%" r=".91"><stop stop-color="#ffeb60"/><stop offset=".6" stop-color="#ffb420"/><stop offset=".87" stop-color="#fe611a"/><stop offset="1" stop-color="#f84532"/></radialGradient>
+<linearGradient id="white" x2=".48" y2=".88"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".63" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fcfff3" stop-opacity=".31"/></linearGradient>
+<radialGradient id="berry" cx="27%" cy="19%" r=".86"><stop stop-color="#c0d4ff"/><stop offset=".3" stop-color="#7786fd"/><stop offset=".8" stop-color="#3b32ae"/><stop offset="1" stop-color="#2c207b"/></radialGradient>
+<radialGradient id="bubble" cx=".62" cy=".73" r=".72"><stop stop-color="#bda4ff" stop-opacity=".1"/><stop offset=".67" stop-color="#fbebff" stop-opacity=".42"/><stop offset="1" stop-color="#bcdfff" stop-opacity=".83"/></radialGradient>
+<filter id="fuzz" x="-80%" y="-200%" width="260%" height="500%"><feGaussianBlur stdDeviation="10"/></filter>
+<filter id="glow"><feGaussianBlur stdDeviation="3"/></filter>
+<g id="mint"><path d="M0 0Q-9 -67 82 -60Q70 12 0 0" fill="url(#leaf)" stroke="#d7ff98" stroke-width="1"/><path d="M1 0Q29 -38 80 -59Q69 -2 1 0" fill="#087c3f" opacity=".23"/><path d="M2 -1Q27 -37 76 -57" fill="none" stroke="#cbffac" stroke-width="2" opacity=".7"/></g>
+<g id="blue"><circle r="30" fill="url(#berry)" stroke="#dddfff" stroke-width="1"/><path d="M-19 -15Q-10 -25 -4 -24" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" opacity=".68" filter="url(#glow)"/><path d="M6 -14L11 -22L15 -15L22 -14L20 -8L21 -2L14 -4L10 0L7 -7L0 -10Z" fill="#312876" opacity=".78"/><ellipse cx="12" cy="-11" rx="6" ry="5" fill="#292266"/><path d="M-16 21Q10 37 25 8" stroke="#d0ccff" stroke-width="3" opacity=".35" fill="none" filter="url(#glow)"/></g>
+<g id="bead"><circle r="23" fill="url(#bubble)" stroke="#fffd" stroke-width="1.5"/><path d="M-17 -8Q-12 -17 -5 -18" stroke="white" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="12" cy="12" rx="6" ry="2.5" transform="rotate(-42 12 12)" fill="#fffa"/></g>
+</defs>
+<ellipse cx="243" cy="271" rx="165" ry="13" fill="#4a3294" opacity=".31" filter="url(#fuzz)"/>
+<ellipse cx="259" cy="268" rx="92" ry="10" fill="#5b376a" opacity=".29" filter="url(#fuzz)"/>
+<use href="#bead" transform="translate(78 103) scale(.8)"/>
+<use href="#bead" transform="translate(403 133) scale(.56)"/>
+<use href="#mint" transform="translate(350 220) rotate(10) scale(1.13)"/>
+<use href="#mint" transform="translate(342 211) rotate(53) scale(.86)"/>
+<g transform="rotate(10 257 162)">
+<path d="M261 73C215 55 177 56 152 98C125 145 158 222 201 254C232 277 242 257 264 258C287 260 296 272 319 255C356 226 394 144 365 98C338 56 300 58 261 73Z" fill="url(#green)" stroke="#efffc0" stroke-width="2"/>
+<path d="M187 89Q213 67 248 84Q219 92 197 132Q171 161 164 132Q163 111 187 89Z" fill="white" opacity=".49" filter="url(#glow)"/>
+<path d="M218 84Q260 111 296 77Q270 74 251 80" fill="#46871b" opacity=".42" filter="url(#glow)"/>
+<path d="M261 90Q257 48 231 32" stroke="#623a21" stroke-width="11" stroke-linecap="round" fill="none"/>
+<path d="M258 83Q252 49 230 31" stroke="#c28241" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+<use href="#mint" transform="translate(261 67) rotate(6)"/>
+<path d="M324 79Q407 124 317 238" fill="none" stroke="white" stroke-width="7" stroke-linecap="round" opacity=".28" filter="url(#glow)"/>
+<use href="#bead" transform="translate(300 125) scale(.28)"/>
+<use href="#bead" transform="translate(318 116) scale(.14)"/>
+</g>
+<g transform="translate(161 195) rotate(-30)">
+<circle r="88" fill="url(#orange)" stroke="#ffe0a2" stroke-width="2"/>
+<g transform="translate(-6 -8) scale(.97 .88)">
+<circle r="86" fill="#ffc34c"/><circle r="82" fill="#fff3ba"/><circle r="78" fill="#ffe59d"/>
+<g transform="rotate(0)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff861a"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(36)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff7811"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(72)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff9419"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(108)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff6f10"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(144)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff861a"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(180)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff7811"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(216)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff9419"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(252)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff6f10"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(288)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff861a"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g><g transform="rotate(324)"><path d="M-1 -12Q-1 -7 4 -10L39 -57Q44 -64 36 -67Q20 -76 6 -76Q0 -77 0 -70Z" fill="#ff7811"/><path d="M4 -18L9 -63M11 -34L23 -66M19 -42L33 -60" fill="none" stroke="#fff4b3" opacity=".46" stroke-linecap="round" stroke-width="2.6"/></g>
+<circle r="78" fill="url(#white)"/><circle r="9" fill="#fff6c1"/>
+</g>
+</g>
+<use href="#blue" transform="translate(357 226) rotate(-28) scale(1.13)"/>
+<use href="#blue" transform="translate(308 249) rotate(-94) scale(1.18)"/>
+<use href="#blue" transform="translate(390 252) rotate(74) scale(.76)"/>
+<use href="#blue" transform="translate(65 245) rotate(-50) scale(.83)"/>
+<use href="#bead" transform="translate(61 180) scale(.34)"/>
+<path fill="white" d="M388 43Q389 67 410 69Q389 71 388 94Q386 72 365 69Q386 67 388 43M129 38Q130 51 142 52Q130 54 129 68Q127 54 115 52Q127 51 129 38"/>
+</svg>
+</section>
+<div class="glass pad" id="tips" hidden></div>
+<section class="glass" id="status" role="status">
+<div class="metric"><div class="ring" id="ring"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M3 10H21M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></div><div><small id="logged"></small><b id="days"></b></div></div>
+<div class="metric"><div><small><span class="dot" style="--tone:var(--azure)"></span><span id="first"></span></small><b id="total0"></b></div></div>
+<div class="metric"><div><small><span class="dot" style="--tone:var(--purple)"></span><span id="second"></span></small><b id="total1"></b></div></div>
+<div class="metric"><div><small id="diff"></small><b id="score"></b></div></div>
+<p id="detail"></p>
+</section>
+<div id="weeks" class="split"></div>
+<section id="report" class="glass pad">
+<div class="summary" id="changes"></div><p id="note"></p>
+</section>
+<div class="spread actions"><div class="row"><button id="save" class="primary"></button><button id="print"></button></div><button class="danger" id="reset"></button></div>
+<p class="hint" id="storage"></p>
+<a id="evidence" rel="noreferrer" href="https://gist.github.com/alexsharkof-cell/09ed27bfc4082782a7bb1dca92c3b9b1"></a>
+<script>
 const key='otkrytiya.kitchen.1',blank=()=>Array(42).fill('');
-let en=location.hash==='#english', demo=false, saved=true, personal=blank(), example=blank();
+let demo=false, saved=true, personal=blank(), example=blank();
 for(const [i,n] of [300,50,100,100,50,300].entries()){
   const days=[0,1,2,3,4,5,6];
   for(const d of days) example[Math.floor(i/3)*21+3*d+i%3]=String(Math.floor(n/7)+(d<n%7?1:0));
@@ -63,7 +240,6 @@ try {
   const values=JSON.parse(localStorage.getItem(key));
   if(Array.isArray(values)&&values.length===42&&values.every(x=>typeof x==='string'&&x.length<=6))personal=values;
 } catch {saved=false}
-function tx(a,b){return en?b:a}
 function write(){
   try{localStorage.setItem(key,JSON.stringify(personal));saved=true}catch{saved=false}
 }
@@ -95,8 +271,16 @@ function update(){
  }
  const a=sum(weekly[0]),b=sum(weekly[1]),done=a!==null&&b!==null;
  const diff=b-a;
- $('score').textContent=invalid?tx('Проверьте значения','Check your entries'):!done?tx('Заполнено дней · ','Days complete · ')+count+'/14':diff===0?tx('Итог не изменился','No change overall'):gram(diff);
- $('detail').textContent=invalid?tx('Нужны целые граммы от 0 до 999999.','Use whole grams from 0 to 999999.'):!done?tx('Сравнение появится, когда будут заполнены обе недели.','Complete both weeks to compare totals.'):tx('За неделю, г','Weekly grams')+' · '+a+' → '+b+'. '+(a===0?tx('При нулевой базе процент не рассчитывается.','No percentage change from a zero baseline.'):tx('Изменение','Change')+' '+(diff>0?'+':'')+(100*diff/a).toLocaleString(en?'en-US':'ru-RU',{maximumFractionDigits:1})+' %.');
+ $('days').textContent=count+' / 14';
+ $('ring').style.setProperty('--done',100*count/14+'%');
+ for(const [j,n] of [a,b].entries()){
+   const el=$('total'+j);
+   el.textContent=fmt(n)+tx(' г',' g');
+   el.classList.toggle('long',el.textContent.length>8);
+ }
+ $('score').textContent=invalid?tx('Проверьте значения','Check your entries'):!done?'—':gram(diff);
+ $('score').classList.toggle('long',$('score').textContent.length>8);
+ $('detail').textContent=invalid?tx('Нужны целые граммы от 0 до 999999.','Use whole grams from 0 to 999999.'):!done?(cells.some(Boolean)?tx('Для сравнения заполните все 14 дней. Если потерь не было, введите 0.','Complete all 14 days to compare. Enter 0 when nothing was wasted.'):''):tx('За неделю, г','Weekly grams')+' · '+a+' → '+b+'. '+(a===0?tx('При нулевой базе процент не рассчитывается.','No percentage change from a zero baseline.'):tx('Изменение','Change')+' '+(diff>0?'+':'')+(100*diff/a).toLocaleString(en?'en-US':'ru-RU',{maximumFractionDigits:1})+' %.');
  $('changes').replaceChildren();
  for(const [j,label] of names().entries()){
    const block=document.createElement('div'),delta=document.createElement('b');
@@ -107,31 +291,34 @@ function update(){
  $('save').disabled=invalid;
 }
 function render(){
- document.documentElement.lang=en?'en':'ru';
- $('language').textContent=tx('English','Русский');
- $('demo').textContent=demo?tx('Мои записи','My entries'):tx('Показать пример','Show example');
+ $('demoText').textContent=demo?tx('Мои записи','My entries'):tx('Пример','Try example');
+ $('helpText').textContent=tx('Как считать','How it works');
+ $('logged').textContent=tx('Заполнено дней','Days logged');
+ $('first').textContent=tx('Неделя 1','Week 1');
+ $('second').textContent=tx('Неделя 2','Week 2');
+ $('diff').textContent=tx('Изменение','Change');
  $('demo').setAttribute('aria-pressed',String(demo));
- $('tag').textContent=demo?tx('Пример · вымышленные данные','Example · fictional data'):tx('Дневник пищевых отходов · 14 дней','Food waste diary · 14 days');
- document.title=$('title').textContent=tx('Две недели на кухне','Two weeks in the kitchen');
- $('intro').textContent=tx('В первую неделю записывайте потери как обычно. Во вторую попробуйте одно изменение. Например, перед покупкой проверяйте запасы.','Measure a typical week. For week two, try one change, such as checking what you have before shopping.');
- $('tips').textContent=tx('Вносите целые граммы за день. Каждую выброшенную порцию учитывайте один раз. Исключите упаковку и кости. Ноль означает, что потерь не было. Пропуски оставьте пустыми.','Enter whole grams per day. Count each discarded portion once. Exclude packaging and bones. Use 0 for no waste. Leave missing observations blank.');
+ $('title').textContent=tx('Дневник пищевых отходов','Food waste diary');
+ document.title=$('title').textContent+' · '+$('brand').textContent;
+ $('intro').textContent=demo?tx('Пример с вымышленными данными. Отходов с тарелок стало меньше, а общий вес за неделю остался прежним. Ваши записи сохранены отдельно.','Example data only. Plate waste fell, but both weeks still total 450 g. Your entries stay separate.'):tx('В первую неделю записывайте вес выброшенной еды в граммах. Во вторую измените одну привычку и сравните итоги.','Track food waste in grams for one week. Change one habit in week two and compare your totals.');
+ $('tips').textContent=tx('Вносите целые граммы за день. Во вторую неделю попробуйте проверять запасы до похода в магазин. Сравнивайте недели с похожим числом гостей и приёмов пищи. Каждую выброшенную порцию учитывайте один раз. Исключите упаковку и кости. Ноль означает, что потерь не было. Пропуски оставьте пустыми.','Enter whole grams per day. For week two, try checking what you have before shopping. Compare weeks with similar numbers of meals and guests. Count each discarded portion once. Exclude packaging and bones. Use 0 for no waste. Leave missing observations blank.');
  $('save').textContent=tx('Скачать CSV','Download CSV');
  $('print').textContent=tx('Печать','Print');
  $('reset').hidden=demo;$('reset').textContent=tx('Очистить мои записи','Clear my entries');
  $('evidence').textContent=tx('Метод и источники ↗','Method and sources ↗');
- $('evidence').href=en?'https://gist.github.com/alexsharkof-cell/09ed27bfc4082782a7bb1dca92c3b9b1':'https://gist.github.com/alexsharkof-cell/09ed27bfc4082782a7bb1dca92c3b9b1';
- $('credit').textContent=tx('Проект «Открытия» · Разработано с помощью ИИ OpenAI Codex','Otkrytiya · Created with AI assistance from OpenAI Codex');
  $('weeks').replaceChildren();
  for(let w=0;w<2;w++){
    const el=document.createElement('article');
    const title=tx('Неделя ','Week ')+(w+1);
-   el.innerHTML='<h2>'+title+'</h2><table aria-label="'+title+'"><thead><tr>'+[tx('День','Day'),...names(),tx('Всего, г','Total, g')].map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody></tbody><tfoot><tr><th scope="row">Σ</th>'+[0,1,2].map(c=>'<td id="col'+w+c+'"></td>').join('')+'<td id="sum'+w+'"></td></tr></tfoot></table>';
+   el.className='glass';
+   const stage=w?tx('Новая привычка','One change'):tx('Обычная неделя','Usual routine');
+   el.innerHTML='<div class="spread"><h2><span class="dot"></span>'+title+'</h2><small>'+stage+'</small></div><table aria-label="'+title+'"><thead><tr>'+[tx('День','Day'),...names(),tx('Всего, г','Total, g')].map(t=>'<th scope="col">'+t+'</th>').join('')+'</tr></thead><tbody></tbody><tfoot><tr><th scope="row">Σ</th>'+[0,1,2].map(c=>'<td id="col'+w+c+'"></td>').join('')+'<td id="sum'+w+'"></td></tr></tfoot></table>';
    for(let d=w*7;d<w*7+7;d++){
      const tr=el.querySelector('tbody').insertRow();
      tr.innerHTML='<th scope="row">'+(d+1)+'</th>';
      for(let c=0;c<3;c++){
        const i=d*3+c,box=document.createElement('input');
-       box.inputMode='numeric';box.autocomplete='off';box.placeholder='·';box.value=rows()[i];box.readOnly=demo;
+       box.inputMode='numeric';box.autocomplete='off';box.placeholder='–';box.value=rows()[i];box.readOnly=demo;
        box.setAttribute('aria-label',tx('День ','Day ')+(d+1)+' · '+names()[c]+tx(', граммы',', grams'));
        box.addEventListener('input',()=>{if(demo)return;personal[i]=box.value.trim();if(personal[i].length<=6)write();else saved=false;update()});
        tr.insertCell().append(box);
@@ -143,7 +330,10 @@ function render(){
  update()
 }
 $('demo').onclick=()=>{demo=!demo;render()};
-$('language').onclick=()=>{en=!en;render()};
+$('help').onclick=()=>{
+ $('tips').hidden=!$('tips').hidden;
+ $('help').setAttribute('aria-expanded',String(!$('tips').hidden));
+};
 $('reset').onclick=()=>{if(!demo&&confirm(tx('Удалить все 14 дней из этого браузера?','Delete all 14 days in this browser?'))){personal=blank();write();render()}};
 $('print').onclick=()=>window.print();
 $('save').onclick=()=>{
@@ -156,5 +346,16 @@ $('save').onclick=()=>{
  const a=document.createElement('a');a.download=demo?'example-kitchen.csv':'kitchen.csv';
  a.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 };
-render();
-</script></body></html>
+</script>
+</main>
+<footer><span id="credit"></span></footer>
+<script>
+$('language').onchange=event=>{
+  choose(event.target.value);
+  const marker=lang==='en'?'#english':lang==='ru'?'#russian':'#'+lang;
+  try{history.replaceState(null,'',marker)}catch{}
+};
+window.addEventListener('hashchange',route);
+route();
+</script>
+</body></html>
