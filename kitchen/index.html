@@ -1,7 +1,30 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>Discoveries</title>
+<html lang="en"><head><meta charset="utf-8"><title>Discoveries</title><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://alexsharkof-cell.github.io/discoveries/kitchen/">
-<script>location.replace("https://alexsharkof-cell.github.io/discoveries/kitchen/"+location.search+location.hash)</script>
-<noscript><meta http-equiv="refresh" content="0;url=https://alexsharkof-cell.github.io/discoveries/kitchen/"></noscript>
-</head><body><a href="https://alexsharkof-cell.github.io/discoveries/kitchen/">Continue to Discoveries</a></body></html>
+<link rel="canonical" href="https://discoveries.dimpledtoad1024.chatgpt.site/kitchen/">
+<noscript><meta http-equiv="refresh" content="0;url=https://discoveries.dimpledtoad1024.chatgpt.site/kitchen/"></noscript>
+<style>body{margin:12vh auto;padding:24px;max-width:560px;font:18px/1.6 system-ui;color:#172541;background:#eef3ff}button,a{font-size:16px;display:inline-block;border:0;border-radius:20px;padding:12px 19px;background:white;color:#174eae;cursor:pointer}a{margin-top:22px;background:#1a50cc;color:#fff}</style>
+</head><body><section hidden id="backup">
+        <h1>Keep your diary entries</h1>
+        <p>Discoveries has moved. Your old entries are still in this browser. Download a CSV before continuing. Nothing is transferred automatically.</p>
+        <p>Дневник переехал на новый сайт. Сохраните CSV перед переходом. Записи остались в этом браузере и автоматически никуда не отправляются.</p>
+        <button id="save">Download CSV · Скачать CSV</button></section>
+        <script>
+        try{
+         const cells=JSON.parse(localStorage.getItem('otkrytiya.kitchen.1'));
+         if(Array.isArray(cells)&&cells.length===42&&cells.every(x=>typeof x==='string')&&cells.some(x=>x!=='')){
+          document.getElementById('backup').hidden=false;
+          document.getElementById('save').onclick=()=>{
+           const lines=['week,day,plate_g,prep_g,storage_g,total_g'];
+           for(let d=0;d<14;d++){
+            const row=cells.slice(d*3,d*3+3).map(x=>/^[0-9]{1,6}$/.test(x)?x:'');
+            lines.push([1+Math.floor(d/7),d+1,...row,row.includes('')?'':row.reduce((a,n)=>a+Number(n),0)].join(','));
+           }
+           const link=document.createElement('a');link.download='kitchen.csv';
+           link.href=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000);
+          }
+         }
+        }catch{}
+        </script><a id="open" href="https://discoveries.dimpledtoad1024.chatgpt.site/kitchen/" rel="noreferrer">Continue to Discoveries</a>
+<script>const a=document.getElementById('open');a.href+=location.search+location.hash;
+if(!document.querySelector('#backup:not([hidden])'))location.replace(a.href)</script></body></html>
